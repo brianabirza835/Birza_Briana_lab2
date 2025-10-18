@@ -23,9 +23,17 @@ namespace Birza_Briana_lab2.Pages.Books
 
         public async Task OnGetAsync()
         {
-            Book = await _context.Book
-            .Include(b => b.Publisher)
-            .ToListAsync();
+            if(_context.Book != null)
+            {
+                Book = await _context.Book
+                .Include(b => b.Publisher)
+
+                .Include(b => b.Author)
+                .ToListAsync();
+            }    
+            
+            
+           
         }
     }
 }

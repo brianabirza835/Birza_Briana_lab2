@@ -22,6 +22,7 @@ namespace Birza_Briana_lab2.Pages.Books
 
         [BindProperty]
         public Book Book { get; set; } = default!;
+        public SelectList AuthorIDSL { get; set; }
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
@@ -39,6 +40,17 @@ namespace Birza_Briana_lab2.Pages.Books
             ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID",
 "PublisherName");
 
+            var authors = await _context.Author
+        .Select(a => new {
+            ID = a.ID,
+            FullName = a.LastName + " " + a.FirstName
+        })
+        .ToListAsync();
+
+            // Asigură-te că folosești "AuthorID" (cheia străină) din clasa Book.
+            AuthorIDSL = new SelectList(authors, "ID", "FullName", Book.AuthorID);
+
+            
             return Page();
         }
 
