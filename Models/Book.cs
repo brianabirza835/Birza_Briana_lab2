@@ -18,7 +18,7 @@ namespace Birza_Briana_lab2.Models
 
         public decimal Price { get; set; }
 
-        [DataType(DataType.Date)]
+        //[DataType(DataType.Date)]
         public DateTime PublishingDate { get; set; }
 
         public int? PublisherID { get; set; }
@@ -27,6 +27,8 @@ namespace Birza_Briana_lab2.Models
         public int? AuthorID { get; set; }
 
         public Author? Author { get; set; }
+
+        public ICollection<BookCategory>? BookCategories { get; set; }
 
     }
 }

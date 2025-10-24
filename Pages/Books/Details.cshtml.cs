@@ -28,7 +28,22 @@ namespace Birza_Briana_lab2.Pages.Books
                 return NotFound();
             }
 
-            var book = await _context.Book.FirstOrDefaultAsync(m => m.ID == id);
+            //var book = await _context.Book.FirstOrDefaultAsync(m => m.ID == id);
+
+            var book = await _context.Book
+        // Include Author (conform structurii tale, deși nu e strict necesar pentru categorii)
+        .Include(b => b.Author)
+        // Include Publisher (dacă vrei să-l afișezi)
+        .Include(b => b.Publisher)
+
+        // 1. Include colecția de legături BookCategory (tabela de mijloc)
+        .Include(b => b.BookCategories)
+
+        // 2. Apoi Include Categoria reală pe colecția BookCategories
+        .ThenInclude(bc => bc.Category)
+
+        .AsNoTracking() // AsNoTracking este OK pentru pagini de tip Details
+        .FirstOrDefaultAsync(m => m.ID == id);
             if (book == null)
             {
                 return NotFound();
