@@ -1,5 +1,6 @@
 ﻿using Birza_Briana_lab2.Data;
 using Birza_Briana_lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -12,6 +13,7 @@ using System.Threading.Tasks;
 
 namespace Birza_Briana_lab2.Pages.Books
 {
+    [Authorize(Roles = "Admin")]
     public class CreateModel : BookCategoriesPageModel
     {
         private readonly Birza_Briana_lab2.Data.Birza_Briana_lab2Context _context;
